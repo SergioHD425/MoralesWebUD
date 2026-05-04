@@ -1,0 +1,85 @@
+<!--
+    Autor: Sergio David Morales
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Registro de Aspirante</title>
+    <h:outputStylesheet library="css" name="estilos.css"/>
+</h:head>
+
+<h:body>
+
+<h1>Registro de Aspirante Universitario</h1>
+
+<h:form>
+
+    <h:messages style="color:red"/>
+
+    <h:panelGrid columns="2" cellpadding="5">
+
+        <h:outputLabel for="id" value="Identificación:" />
+        <h:inputText id="id"
+                     value="#{aspiranteBean.dto.identificacion}"
+                     required="true"
+                     requiredMessage="La identificación es obligatoria"/>
+
+        <h:outputLabel for="nom" value="Nombres:" />
+        <h:inputText id="nom"
+                     value="#{aspiranteBean.dto.nombres}"
+                     required="true"
+                     requiredMessage="Los nombres son obligatorios"/>
+
+        <h:outputLabel for="ape" value="Apellidos:" />
+        <h:inputText id="ape"
+                     value="#{aspiranteBean.dto.apellidos}"
+                     required="true"
+                     requiredMessage="Los apellidos son obligatorios"/>
+
+        <h:outputLabel for="correo" value="Correo:" />
+        <h:inputText id="correo"
+                     value="#{aspiranteBean.dto.correo}"
+                     required="true"
+                     requiredMessage="El correo es obligatorio">
+            <f:validateRegex pattern="^[^@]+@[^@]+\.[^@]+$" />
+        </h:inputText>
+
+        <h:outputLabel for="tel" value="Teléfono:" />
+        <h:inputText id="tel"
+                     value="#{aspiranteBean.dto.telefono}"
+                     required="true"
+                     requiredMessage="El teléfono es obligatorio"/>
+
+        <h:outputLabel for="prog" value="Programa Académico:" />
+        <h:selectOneMenu id="prog"
+                         value="#{aspiranteBean.dto.programaAcademico}"
+                         required="true"
+                         requiredMessage="Seleccione un programa">
+            <f:selectItem itemLabel="Seleccione..." itemValue="" />
+            <f:selectItems value="#{aspiranteBean.programas}"
+                           var="p"
+                           itemLabel="#{p.nombre}"
+                           itemValue="#{p.nombre}" />
+        </h:selectOneMenu>
+
+    </h:panelGrid>
+
+    <br/>
+
+    <h:commandButton value="Registrar"
+                     action="#{aspiranteBean.registrarAspirante}" />
+
+</h:form>
+
+<hr/>
+
+<footer>
+    Sergio David Morales - Programación Avanzada - Grupo 301 <br/>
+    Universidad Distrital Francisco José de Caldas Tecnológica - 2026
+</footer>
+
+</h:body>
+</html>

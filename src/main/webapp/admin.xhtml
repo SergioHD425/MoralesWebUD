@@ -1,0 +1,64 @@
+<!--
+    Autor: Sergio David Morales
+-->
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+
+<h:head>
+    <title>Listado de Aspirantes</title>
+    <h:outputStylesheet library="css" name="estilos.css"/>
+</h:head>
+
+<h:body>
+
+<h1>Listado de Aspirantes Registrados</h1>
+
+<h:dataTable value="#{adminBean.aspirantes}" var="a" border="1" cellpadding="5">
+
+    <h:column>
+        <f:facet name="header">Identificación</f:facet>
+        #{a.identificacion}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Nombres</f:facet>
+        #{a.nombres}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Apellidos</f:facet>
+        #{a.apellidos}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Correo</f:facet>
+        #{a.correo}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Teléfono</f:facet>
+        #{a.telefono}
+    </h:column>
+
+    <h:column>
+        <f:facet name="header">Programa</f:facet>
+        #{a.programaAcademico}
+    </h:column>
+
+</h:dataTable>
+
+<br/>
+
+<h:link value="Volver al registro" outcome="index.xhtml"/>
+
+<hr/>
+
+<footer>
+    Sergio David Morales - Programación Avanzada - Grupo 301 <br/>
+    Universidad Distrital Francisco José de Caldas Tecnológica - 2026
+</footer>
+
+</h:body>
+</html>
